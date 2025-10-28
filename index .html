@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CLAY KALI — Curiosity with Ethics</title>
+  <meta name="description" content="CLAY KALI — Ethical cybersecurity learning for students inspired by Kali Linux.">
+  <meta name="theme-color" content="#0b0f12">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --clay-gray: #9e9ea3;
+      --kali-green: #4dd0a7;
+      --neon-blue: #00ffe0;
+      --bg-dark: #0b0f12;
+      --button-glow: 0 0 8px var(--kali-green), 0 0 16px var(--neon-blue);
+    }
+
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg-dark); color: var(--clay-gray); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    h1,h2,h3,h4,h5 { color: var(--kali-green); }
+    a { transition: all .3s; }
+    .glow-text { text-shadow: 0 0 6px var(--kali-green), 0 0 12px var(--neon-blue); }
+    .glow-button { box-shadow: var(--button-glow); }
+    .glow-button:hover { transform: scale(1.05); }
+    #clayLogo path, #clayLogo circle { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 2s forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .typing { border-right: 2px solid var(--kali-green); white-space: nowrap; overflow: hidden; width:0; animation: typing 3s steps(30,end) forwards, blink .75s step-end infinite; }
+    @keyframes typing { to { width: 100%; } }
+    @keyframes blink { 50% { border-color: transparent; } }
+    .fade-up { transform: translateY(8px); opacity:0; animation: fadeUp .6s ease forwards; }
+    @keyframes fadeUp { to { transform: translateY(0); opacity:1; } }
+    .drawer{ transition: transform .28s cubic-bezier(.2,.8,.2,1); }
+    canvas#matrixCanvas { position: fixed; top:0; left:0; width:100%; height:100%; z-index:-10; }
+    section h3 { position: relative; display: inline-block; }
+    section h3::after { content: ''; position: absolute; width: 0; height: 2px; background: var(--kali-green); bottom: -4px; left:0; transition: width .3s; }
+    section h3:hover::after { width: 100%; }
+    button, a.button { transition: all .3s; }
+    button:hover, a.button:hover { box-shadow: var(--button-glow); transform: scale(1.05); }
+  </style>
+</head>
+<body class="min-h-screen text-[var(--clay-gray)] antialiased">
+
+  <!-- Matrix Background Canvas -->
+  <canvas id="matrixCanvas"></canvas>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-[var(--bg-dark)] shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-3" aria-label="CLAY KALI home">
+        <div class="w-16 h-16 flex items-center justify-center bg-[var(--bg-dark)] rounded-lg shadow-lg">
+          <svg id="clayLogo" xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 64 64" fill="none">
+            <rect x="2" y="2" width="60" height="60" rx="10" fill="#071424"/>
+            <circle cx="32" cy="32" r="14" stroke="var(--kali-green)" stroke-width="2"/>
+            <path d="M20 44c6-8 24-8 28 0" stroke="var(--clay-gray)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold glow-text">CLAY KALI</h1>
+          <p class="text-xs text-[var(--clay-gray)]">Curiosity with Ethics — Cybersecurity for learners</p>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex gap-6 items-center text-sm text-[var(--clay-gray)]" aria-label="Main navigation">
+        <a href="#about" class="hover:text-[var(--kali-green)]">About</a>
+        <a href="#mission" class="hover:text-[var(--kali-green)]">Mission</a>
+        <a href="#resources" class="hover:text-[var(--kali-green)]">Resources</a>
+        <a href="#contact" class="px-3 py-1 rounded bg-[var(--kali-green)] text-black hover:opacity-90 glow-button">Contact</a>
+      </nav>
+
+      <div class="md:hidden flex items-center gap-2">
+        <button id="openMenu" aria-label="Open menu" class="px-3 py-2 rounded bg-[var(--kali-green)] text-black glow-button">Menu</button>
+      </div>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div id="drawer" class="drawer md:hidden fixed inset-x-0 top-16 bg-[var(--bg-dark)] shadow-lg transform translate-y-0 hidden">
+      <div class="max-w-3xl mx-auto px-4 py-6 space-y-3">
+        <a href="#about" class="block py-2">About</a>
+        <a href="#mission" class="block py-2">Mission</a>
+        <a href="#resources" class="block py-2">Resources</a>
+        <a href="#contact" class="block py-2">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="max-w-6xl mx-auto px-4 py-12 relative">
+    <section id="hero" class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+      <!-- Text part -->
+      <div class="fade-up">
+        <p class="text-sm text-[var(--clay-gray)]">Introduced by <strong>Luggya Rayn</strong>, Senior Five, St Janan Kabalagala, Kampala (2025).</p>
+        <h2 class="text-4xl font-extrabold mt-4 glow-text typing">Welcome to CLAY KALI</h2>
+        <p class="mt-4 text-[var(--clay-gray)] leading-relaxed">A student-first identity for learners who balance curiosity and responsibility. CLAY KALI blends the thoughtful grey of grey-hat curiosity with the power of Kali Linux — encouraging ethical, legal, and constructive exploration.</p>
+
+        <div class="mt-6 flex gap-3">
+          <a href="#about" class="inline-block px-5 py-3 bg-[var(--kali-green)] text-black font-semibold rounded shadow glow-button hover:opacity-95">Learn More</a>
+          <a href="#mission" class="inline-block px-5 py-3 border border-[var(--clay-gray)] rounded text-[var(--clay-gray)] hover:text-[var(--kali-green)] glow-button">Our Mission</a>
+        </div>
+      </div>
+
+      <!-- Image part -->
+      <div class="fade-up flex justify-center md:justify-end">
+        <img src="luggya.png" alt="Luggya Rayn" class="rounded-lg shadow-lg border-4 border-[var(--kali-green)] w-64 hover:scale-105 transition-transform duration-300">
+      </div>
+    </section>
+
+    <!-- About + Mission -->
+    <section id="about" class="mt-12 bg-[#071424] p-6 rounded-lg shadow-lg">
+      <h3 class="text-2xl font-bold glow-text">About CLAY KALI</h3>
+      <p class="mt-3 text-[var(--clay-gray)]">CLAY KALI teaches students how to explore cybersecurity responsibly. It focuses on education, consent, and legal security practices.</p>
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <article class="p-4 bg-[#0b1220] rounded shadow">
+          <h4 class="font-semibold glow-text">Who is it for?</h4>
+          <p class="mt-2 text-[var(--clay-gray)]">Students, hobbyists, and junior security enthusiasts who want structured, ethical training.</p>
+        </article>
+        <article class="p-4 bg-[#0b1220] rounded shadow">
+          <h4 class="font-semibold glow-text">Where to practice?</h4>
+          <p class="mt-2 text-[var(--clay-gray)]">Use vulnerable labs, self-hosted VMs, or sanctioned CTF events.</p>
+        </article>
+        <article class="p-4 bg-[#0b1220] rounded shadow">
+          <h4 class="font-semibold glow-text">Mission</h4>
+          <p class="mt-2 text-[var(--clay-gray)]">Promote curiosity with ethics: explore, learn, and secure systems legally and responsibly.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Resources -->
+    <section id="resources" class="mt-12 bg-[#071424] p-6 rounded-lg shadow-lg">
+      <h3 class="text-2xl font-bold glow-text">Learning Resources</h3>
+      <div class="mt-4 grid md:grid-cols-2 gap-4">
+        <div class="p-4 bg-[#0b1220] rounded shadow">
+          <h4 class="font-semibold glow-text">Beginner</h4>
+          <ul class="mt-2 text-[var(--clay-gray)] space-y-1">
+            <li>Linux basics (terminal, filesystems)</li>
+            <li>Networking fundamentals (TCP/IP, ports)</li>
+            <li>Intro to Kali Linux and safe lab setup</li>
+          </ul>
+        </div>
+        <div class="p-4 bg-[#0b1220] rounded shadow">
+          <h4 class="font-semibold glow-text">Practice</h4>
+          <ul class="mt-2 text-[var(--clay-gray)] space-y-1">
+            <li>Try CTFs (Capture The Flag)</li>
+            <li>Use intentionally vulnerable VMs (Metasploitable, Juice Shop)</li>
+            <li>Participate in bug bounty programs ethically</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Credits -->
+    <section id="contact" class="mt-12 bg-[#071424] p-6 rounded-lg shadow-lg">
+      <h3 class="text-2xl font-bold glow-text">Contact & Credits</h3>
+      <p class="mt-2 text-[var(--clay-gray)]">
+        Website Owner: <strong>Luggya Rayn</strong> — Senior Five, St Janan Kabalagala, Kampala (2025)
+      </p>
+      <p class="mt-1 text-[var(--clay-gray)]">
+        Email: <a href="mailto:rc0742014@gmail.com" class="text-[var(--kali-green)] hover:underline">rc0742014@gmail.com</a><br>
+        Phone: <a href="tel:+256783234762" class="text-[var(--kali-green)] hover:underline">+256 783 234 762</a>
+      </p>
+
+      <form id="contactForm" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3" onsubmit="handleContact(event)">
+        <input id="name" class="p-3 bg-[#0b1220] rounded" placeholder="Your name" required>
+        <input id="email" type="email" class="p-3 bg-[#0b1220] rounded" placeholder="Your email" required>
+        <textarea id="message" class="p-3 bg-[#0b1220] rounded md:col-span-2" rows="4" placeholder="Message"></textarea>
+        <button type="submit" class="md:col-span-2 px-4 py-3 bg-[var(--kali-green)] text-black rounded font-semibold glow-button hover:opacity-90">Send Message</button>
+      </form>
+    </section>
+
+    <footer class="mt-12 py-8 text-center text-[var(--clay-gray)]">
+      © 2025 CLAY KALI — Designed by Luggya Rayn • Built for learning and community.
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script>
+    // Mobile drawer toggle
+    const openMenu = document.getElementById('openMenu');
+    const drawer = document.getElementById('drawer');
+    openMenu && openMenu.addEventListener('click', ()=>{ drawer.classList.toggle('hidden'); });
+
+    // Contact form mock handler
+    function handleContact(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name||!email){ alert('Please enter name and email.'); return; }
+      const mailto = `mailto:rc0742014@gmail.com?subject=${encodeURIComponent('CLAY KALI message from '+name)}&body=${encodeURIComponent(message+'\n\nContact: '+email)}`;
+      window.location.href = mailto;
+    }
+
+    // Matrix Background Animation
+    const canvas = document.getElementById('matrixCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%^&*()*&^%";
+    const fontSize = 16;
+    const columns = Math.floor(width / fontSize);
+    const drops = [];
+    for(let x = 0; x < columns; x++) drops[x] = Math.random() * height;
+    function drawMatrix() {
+      ctx.fillStyle = "rgba(11,15,18,0.05)";
+      ctx.fillRect(0, 0, width, height);
+      ctx.fillStyle = "#4dd0a7";
+      ctx.font = fontSize + "px monospace";
+      for(let i = 0; i < drops.length; i++){
+        const text = letters[Math.floor(Math.random() * letters.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if(drops[i] * fontSize > height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+      }
+    }
+    setInterval(drawMatrix, 50);
+    window.addEventListener('resize', ()=>{
+      width = canvas.width = window.innerWidth;
+     
